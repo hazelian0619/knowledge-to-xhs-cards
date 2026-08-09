@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "checked_at": "2026-08-09T23:40:44.341Z",
+  "canvas": {
+    "width": 1080,
+    "height": 1440
+  },
+  "pages": [
+    {
+      "id": "xhs-01",
+      "width": 1080,
+      "height": 1440,
+      "content_scroll_height": 1440,
+      "content_client_height": 1440,
+      "images": [
+        {
+          "src": "assets/01-main-visual.png",
+          "loaded": true
+        }
+      ],
+      "elements_outside": [],
+      "short_final_lines": []
+    },
+    {
+      "id": "xhs-02",
+      "width": 1080,
+      "height": 1440,
+      "content_scroll_height": 1440,
+      "content_client_height": 1440,
+      "images": [
+        {
+          "src": "assets/02-main-visual.png",
+          "loaded": true
+        }
+      ],
+      "elements_outside": [],
+      "short_final_lines": []
+    },
+    {
+      "id": "xhs-03",
+      "width": 1080,
+      "height": 1440,
+      "content_scroll_height": 1440,
+      "content_client_height": 1440,
+      "images": [
+        {
+          "src": "assets/03-main-visual.png",
+          "loaded": true
+        }
+      ],
+      "elements_outside": [],
+      "short_final_lines": []
+    },
+    {
+      "id": "xhs-04",
+      "width": 1080,
+      "height": 1440,
+      "content_scroll_height": 1440,
+      "content_client_height": 1440,
+      "images": [
+        {
+          "src": "assets/04-main-visual.png",
+          "loaded": true
+        }
+      ],
+      "elements_outside": [],
+      "short_final_lines": []
+    },
+    {
+      "id": "xhs-05",
+      "width": 1080,
+      "height": 1440,
+      "content_scroll_height": 1440,
+      "content_client_height": 1440,
+      "images": [
+        {
+          "src": "assets/05-main-visual.png",
+          "loaded": true
+        }
+      ],
+      "elements_outside": [],
+      "short_final_lines": []
+    },
+    {
+      "id": "xhs-06",
+      "width": 1080,
+      "height": 1440,
+      "content_scroll_height": 1440,
+      "content_client_height": 1440,
+      "images": [
+        {
+          "src": "assets/06-main-visual.png",
+          "loaded": true
+        }
+      ],
+      "elements_outside": [],
+      "short_final_lines": []
+    },
+    {
+      "id": "xhs-07",
+      "width": 1080,
+      "height": 1440,
+      "content_scroll_height": 1440,
+      "content_client_height": 1440,
+      "images": [
+        {
+          "src": "assets/07-main-visual-v2.png",
+          "loaded": true
+        }
+      ],
+      "elements_outside": [],
+      "short_final_lines": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "knowledge-to-xhs-cards",
+  "version": "0.1.0",
+  "description": "Reusable Codex skill for fact-checked, editable Xiaohongshu teaching carousels.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "npm run test:provenance && npm run test:abstraction && npm run test:fixture && npm run test:artifacts",
+    "test:provenance": "node skills/knowledge-to-xhs-cards/scripts/test_provenance.mjs",
+    "test:abstraction": "node skills/knowledge-to-xhs-cards/scripts/test_abstraction.mjs",
+    "test:fixture": "node skills/knowledge-to-xhs-cards/scripts/validate_deck.mjs skills/knowledge-to-xhs-cards/examples/evolution-search-a0-v9",
+    "test:artifacts": "python3 skills/knowledge-to-xhs-cards/scripts/validate_skill_output.py skills/knowledge-to-xhs-cards/examples/evolution-search-a0-v9"
+  },
+  "devDependencies": {
+    "playwright": "1.60.0"
+  }
+}

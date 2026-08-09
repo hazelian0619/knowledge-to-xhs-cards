@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="indigo-porcelain">
+<head>
+  <meta charset="utf-8">
+  <title>A0｜进化搜索与 OpenEvolve · Social Card Set</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    /* =========================================================
+       Editorial Magazine × E-ink — Social Card Seed Template
+       ---------------------------------------------------------
+       Three boards built in one HTML:
+         .poster.xhs      1080×1440  (3:4   小红书)
+         .poster.square   1080×1080  (1:1   微信方封面)
+         .poster.wide     2100× 900  (21:9  微信主封面)
+         .pair-preview                       21:9 + 1:1 配对预览
+
+       Theme switching via <html data-theme="…">:
+         ink-classic | indigo-porcelain | forest-ink | kraft-paper | dune | midnight-ink
+
+       Fill posters where marked <!-- POSTERS_HERE -->.
+       Each poster carries one Layout Recipe (M01-M15) from
+       references/layout-recipes.md.
+       ========================================================= */
+
+    /* ---------- 1. Theme tokens ---------- */
+    :root,
+    [data-theme="ink-classic"] {
+      --paper:     #f3f0e8;
+      --paper-2:   #ebe6da;
+      --ink:       #0a0a0b;
+      --muted:     #68625a;
+      --line:      rgba(10,10,11,.22);
+      --accent:    #111111;
+      --accent-soft: #d8d2c6;
+      --ink-rgb: 10,10,11;
+      --paper-rgb: 243,240,232;
+      --accent-rgb: 17,17,17;
+    }
+    [data-theme="indigo-porcelain"] {
+      --paper:     #f2f4f5;
+      --paper-2:   #e5ebef;
+      --ink:       #0a1f3d;
+      --muted:     #5f6d78;
+      --line:      rgba(10,31,61,.20);
+      --accent:    #315d93;
+      --accent-soft: #d7e1ec;
+      --ink-rgb: 10,31,61;
+      --paper-rgb: 242,244,245;
+      --accent-rgb: 49,93,147;
+    }
+    [data-theme="forest-ink"] {
+      --paper:     #f5f1e8;
+      --paper-2:   #e8dfcf;
+      --ink:       #16251b;
+      --muted:     #5d665d;
+      --line:      rgba(22,37,27,.22);
+      --accent:    #2e6b4f;
+      --accent-soft: #d4dfd2;
+      --ink-rgb: 22,37,27;
+      --paper-rgb: 245,241,232;
+      --accent-rgb: 46,107,79;
+    }
+    [data-theme="kraft-paper"] {
+      --paper:     #eedfc7;
+      --paper-2:   #dfc9a8;
+      --ink:       #2a1e13;
+      --muted:     #755f49;
+      --line:      rgba(42,30,19,.24);
+      --accent:    #9b5a2e;
+      --accent-soft: #d5b58f;
+      --ink-rgb: 42,30,19;
+      --paper-rgb: 238,223,199;
+      --accent-rgb: 155,90,46;
+    }
+    [data-theme="dune"] {
+      --paper:     #f0e6d2;
+      --paper-2:   #ded0b7;
+      --ink:       #1f1a14;
+      --muted:     #6f6557;
+      --line:      rgba(31,26,20,.22);
+      --accent:    #8f7650;
+      --accent-soft: #d4c2a4;
+      --ink-rgb: 31,26,20;
+      --paper-rgb: 240,230,210;
+      --accent-rgb: 143,118,80;
+    }
+    /* Midnight Ink — the ONLY official dark Editorial palette.
+       Use for game key art, night scenes, dark photography, cinematic covers.
+       Do not improvise other dark backgrounds. */
+    [data-theme="midnight-ink"] {
+      --paper:     #0e0d0c;
+      --paper-2:   #1a1714;
+      --ink:       #ece2cf;
+      --muted:     #9a8c75;
+      --line:      rgba(236,226,207,.22);
+      --accent:    #d4a04a;
+      --accent-soft: #3a2a14;
+      --ink-rgb: 236,226,207;
+      --paper-rgb: 14,13,12;
+      --accent-rgb: 212,160,74;
+    }
+
+    /* ---------- 2. Typography stack ---------- */
+    :root {
+      --serif-zh: "Songti SC", "STSong", "Noto Serif SC", serif;
+      --serif-en: Georgia, "Times New Roman", "Noto Serif SC", serif;
+      --sans-zh: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", "Noto Sans SC", sans-serif;
+      --sans-en: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, "IBM Plex Mono", monospace;
+    }
+
+    /* ---------- 3. Reset & sheet ---------- */
+    *,*::before,*::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: #1a1a1a;
+      font-family: var(--sans-zh);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding: 64px 32px;
+    }
+    .sheet {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+    }
+
+    /* ---------- 4. Poster boards (fixed export sizes) ---------- */
+    .poster {
+      position: relative;
+      background: var(--paper);
+      color: var(--ink);
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .poster.xhs    { width: 1080px; height: 1440px; }
+    .poster.square { width: 1080px; height: 1080px; }
+    .poster.wide   { width: 2100px; height:  900px; }
+    .poster figure { margin: 0; }
+
+    /* Default content padding by board */
+    .poster.xhs    .content { padding: 96px 88px; }
+    .poster.square .content { padding: 88px 88px; }
+    .poster.wide   .content { padding: 88px 120px; }
+    .content { position: relative; width: 100%; height: 100%; z-index: 2; }
+
+    /* ---------- 5. Background layers (paper grain + WebGL) ---------- */
+    .mag-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .grain {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: .35;
+      mix-blend-mode: multiply;
+      background-image: radial-gradient(rgba(0,0,0,.045) 1px, transparent 1px);
+      background-size: 3px 3px;
+    }
+    .paper-wash {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(var(--ink-rgb),.02), rgba(var(--ink-rgb),.05) 60%, rgba(var(--ink-rgb),.08));
+    }
+    /* Midnight Ink — flip grain to screen-mode warm specks, paper-wash to
+       gilt + shadow vignette. Light-paper math doesn't carry over. */
+    [data-theme="midnight-ink"] .grain {
+      opacity: .26;
+      mix-blend-mode: screen;
+      background-image: radial-gradient(rgba(255,244,214,.10) 1px, transparent 1px);
+    }
+    [data-theme="midnight-ink"] .paper-wash {
+      background:
+        radial-gradient(80% 50% at 28% 16%, rgba(212,160,74,.12), transparent 64%),
+        radial-gradient(70% 60% at 80% 86%, rgba(60,40,20,.20), transparent 72%),
+        linear-gradient(180deg, rgba(236,226,207,.02), rgba(0,0,0,.32));
+    }
+
+    /* ---------- 6. Typography roles ----------
+       Editorial Magazine values restored from demo-showcase/editorial.html:
+       light weights (500 not 900), serif body italic-tolerant, wide tracking
+       on kicker/meta (.20-.22em), positive tracking on display (+.04em).
+       Each card should still INLINE-tune font-size for the specific recipe;
+       these defaults are intentionally restrained, not maximal. */
+    .kicker {
+      font-family: var(--mono);
+      font-size: 21px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(var(--ink-rgb), .55);
+      margin: 0 0 18px;
+    }
+    .h-display {
+      font-family: var(--serif-zh);
+      font-weight: 500;
+      font-size: 124px;
+      line-height: 1.06;
+      letter-spacing: .04em;
+      margin: 0 0 24px;
+      color: var(--ink);
+    }
+    .h-xl {
+      font-family: var(--serif-zh);
+      font-weight: 500;
+      font-size: 88px;
+      line-height: 1.10;
+      letter-spacing: .03em;
+      margin: 0 0 24px;
+      color: var(--ink);
+    }
+    .h-md {
+      font-family: var(--serif-zh);
+      font-weight: 500;
+      font-size: 56px;
+      line-height: 1.18;
+      letter-spacing: .02em;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+    .h-sub {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 36px;
+      color: var(--muted);
+      margin: 0 0 24px;
+    }
+    .lead {
+      font-family: var(--serif-zh);
+      font-weight: 400;
+      font-size: 28px;
+      line-height: 1.55;
+      color: rgba(var(--ink-rgb), .82);
+      margin: 0 0 24px;
+    }
+    .body {
+      font-family: var(--serif-zh);
+      font-weight: 400;
+      font-size: 24px;
+      line-height: 1.65;
+      color: rgba(var(--ink-rgb), .80);
+      margin: 0 0 18px;
+    }
+    .meta {
+      font-family: var(--mono);
+      font-size: 18px;
+      letter-spacing: .20em;
+      text-transform: uppercase;
+      color: rgba(var(--ink-rgb), .55);
+    }
+    .label {
+      font-family: var(--mono);
+      font-size: 18px;
+      letter-spacing: .20em;
+      text-transform: uppercase;
+      color: rgba(var(--ink-rgb), .55);
+    }
+    .pullquote {
+      font-family: var(--serif-zh);
+      font-style: italic;
+      font-weight: 500;
+      font-size: 64px;
+      line-height: 1.28;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    /* Square boards usually need tighter scales */
+    .poster.square .h-display { font-size: 116px; }
+    .poster.square .h-xl      { font-size: 78px; }
+    .poster.square .h-md      { font-size: 48px; }
+    .poster.square .lead      { font-size: 28px; }
+    .poster.square .body      { font-size: 26px; }
+
+    /* Wide boards have horizontal headlines */
+    .poster.wide .h-display   { font-size: 128px; }
+    .poster.wide .h-xl        { font-size: 96px; }
+    .poster.wide .lead        { font-size: 34px; }
+
+    /* ---------- 7. Issue label + page metadata ---------- */
+    .issue-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--mono);
+      font-size: 20px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .issue-row .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .issue-strip {
+      position: absolute;
+      left: 88px;
+      right: 88px;
+      bottom: 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px;
+      font-family: var(--mono);
+      font-size: 18px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+    .poster.wide .issue-strip { left: 120px; right: 120px; }
+    .issue-strip span { white-space: nowrap; }
+
+    /* ---------- 8. Layout primitives ---------- */
+    .stack    { display: flex; flex-direction: column; }
+    .gap-1    { gap: 12px; }
+    .gap-2    { gap: 24px; }
+    .gap-3    { gap: 36px; }
+    .gap-4    { gap: 48px; }
+    .gap-5    { gap: 64px; }
+    .row      { display: flex; flex-direction: row; }
+    .col-2    { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .col-3    { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+    .col-2-7-5 { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; }
+    .col-2-8-4 { display: grid; grid-template-columns: 8fr 4fr; gap: 48px; }
+    .center   { text-align: center; }
+    .grow     { flex: 1; }
+    .pad-y-md { padding-top: 36px; padding-bottom: 36px; }
+    .rule     { height: 1px; background: var(--line); border: 0; margin: 24px 0; }
+    .rule-accent { height: 2px; background: var(--accent); border: 0; margin: 24px 0; width: 96px; }
+
+    /* ---------- 9. Image containers (standard ratios) ---------- */
+    .frame-img {
+      position: relative;
+      overflow: hidden;
+      background: var(--paper-2);
+      display: block;
+      margin: 0;
+    }
+    .frame-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 50%;
+      display: block;
+    }
+    .frame-img.fit-contain img { object-fit: contain; }
+    [data-theme="midnight-ink"] .frame-img {
+      background: #18120f;
+      box-shadow: 0 0 0 1px rgba(236,226,207,.10);
+    }
+    .frame-img.r-3x4   { aspect-ratio: 3 / 4; }
+    .frame-img.r-1x1   { aspect-ratio: 1 / 1; }
+    .frame-img.r-4x3   { aspect-ratio: 4 / 3; }
+    .frame-img.r-16x9  { aspect-ratio: 16 / 9; }
+    .frame-img.r-16x10 { aspect-ratio: 16 / 10; }
+    .frame-img.r-21x9  { aspect-ratio: 21 / 9; }
+    .frame-img.r-3x2   { aspect-ratio: 3 / 2; }
+    .img-cap {
+      font-family: var(--mono);
+      font-size: 20px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    /* ---------- 9b. Screenshot treatment (.frame-shot) ---------- */
+    /* Use for UI screenshots / web captures / code shots. Replaces .frame-img
+       when you need rounded corners, soft shadow, padded inset, or device chrome.
+       Stack: .frame-shot.r-{ratio}.bg-{tone}.inset-{none|sub|bal}.shadow-{none|soft|ed} */
+    .frame-shot {
+      position: relative;
+      overflow: hidden;
+      display: block;
+      margin: 0;
+      background: var(--paper-2);
+      /* default corners — Editorial leans slight rounding to feel like a magazine cutout */
+      border-radius: 6px;
+    }
+    .frame-shot.corners-sq { border-radius: 0; }
+    .frame-shot.corners-sm { border-radius: 6px; }
+    .frame-shot.corners-md { border-radius: 14px; }
+
+    /* shadows — Editorial uses warm low-contrast drop */
+    .frame-shot.shadow-soft { box-shadow: 0 18px 36px -18px rgba(20,18,14,.22), 0 2px 6px rgba(20,18,14,.06); }
+    .frame-shot.shadow-ed   { box-shadow: 0 28px 60px -24px rgba(20,18,14,.32), 0 6px 14px rgba(20,18,14,.08); }
+
+    /* background tones — programmatic, no asset deps */
+    .frame-shot.bg-paper    { background: var(--paper); }
+    .frame-shot.bg-paper-2  { background: var(--paper-2); }
+    .frame-shot.bg-ink      { background: var(--ink); }
+    .frame-shot.bg-grid     {
+      background:
+        linear-gradient(var(--paper-2), var(--paper-2)),
+        repeating-linear-gradient(0deg, var(--line) 0 1px, transparent 1px 48px),
+        repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 48px);
+      background-blend-mode: multiply;
+    }
+    .frame-shot.bg-dot {
+      background-color: var(--paper-2);
+      background-image: radial-gradient(var(--line) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    /* asset backgrounds — ported from PPT skill, real texture for screenshot wells */
+    /* path is relative to the deck's index.html — keep seed and final deck in same dir, or override */
+    .frame-shot.bg-asset-dune             { background: #d8c9a8 url("../assets/screenshot-backgrounds/style-a/dune.webp")             center/cover no-repeat; }
+    .frame-shot.bg-asset-forest-ink       { background: #1f2a24 url("../assets/screenshot-backgrounds/style-a/forest-ink.webp")       center/cover no-repeat; }
+    .frame-shot.bg-asset-indigo-porcelain { background: #cfd6dd url("../assets/screenshot-backgrounds/style-a/indigo-porcelain.webp") center/cover no-repeat; }
+    .frame-shot.bg-asset-kraft-paper      { background: #c9a983 url("../assets/screenshot-backgrounds/style-a/kraft-paper.webp")      center/cover no-repeat; }
+    .frame-shot.bg-asset-monocle-classic  { background: #e8e1d4 url("../assets/screenshot-backgrounds/style-a/monocle-classic.webp")  center/cover no-repeat; }
+
+    /* padding wraps the inner shot — content gets to "float" on the bg tone */
+    .frame-shot.inset-none > img,
+    .frame-shot.inset-none > .shot-body { padding: 0; }
+    .frame-shot.inset-sub  { padding: 24px; }
+    .frame-shot.inset-bal  { padding: 56px; }
+
+    /* aspect-ratio reused from .frame-img */
+    .frame-shot.r-3x4   { aspect-ratio: 3 / 4; }
+    .frame-shot.r-1x1   { aspect-ratio: 1 / 1; }
+    .frame-shot.r-4x3   { aspect-ratio: 4 / 3; }
+    .frame-shot.r-16x9  { aspect-ratio: 16 / 9; }
+    .frame-shot.r-16x10 { aspect-ratio: 16 / 10; }
+    .frame-shot.r-21x9  { aspect-ratio: 21 / 9; }
+    .frame-shot.r-3x2   { aspect-ratio: 3 / 2; }
+
+    /* inner img defaults to contain (screenshots must not crop UI) */
+    .frame-shot > img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      border-radius: inherit;
+    }
+    .frame-shot.fit-cover > img { object-fit: cover; }
+
+    /* device-frame variants (CSS-only chrome, no SVG / images) */
+    .device-browser {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .device-browser::before {
+      content: '';
+      display: block;
+      height: 36px;
+      background: var(--paper-2);
+      border-bottom: 1px solid var(--line);
+      background-image:
+        radial-gradient(circle at 18px 18px, #f08080 5px, transparent 5.5px),
+        radial-gradient(circle at 38px 18px, #f5c450 5px, transparent 5.5px),
+        radial-gradient(circle at 58px 18px, #7ec98f 5px, transparent 5.5px);
+    }
+    .device-browser > .frame-shot,
+    .device-browser > img {
+      border-radius: 0;
+      display: block;
+      width: 100%;
+    }
+    .device-phone {
+      position: relative;
+      background: var(--ink);
+      border-radius: 36px;
+      padding: 14px;
+      box-shadow: 0 24px 48px -20px rgba(20,18,14,.42);
+    }
+    .device-phone > .frame-shot,
+    .device-phone > img {
+      border-radius: 24px;
+      display: block;
+      width: 100%;
+    }
+
+    /* ---------- 9c. Map block (.map-block) ---------- */
+    /* Static map container — pure CSS frame, content is either an <img> from
+       Mapbox Static API or an SVG schematic. Pins overlay as absolute children. */
+    .map-block {
+      position: relative;
+      background: var(--paper-2);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      width: 100%;
+    }
+    .map-block.r-16x10 { aspect-ratio: 16 / 10; }
+    .map-block.r-16x9  { aspect-ratio: 16 / 9; }
+    .map-block.r-1x1   { aspect-ratio: 1 / 1; }
+    .map-block.r-3x4   { aspect-ratio: 3 / 4; }
+    .map-block > img,
+    .map-block > svg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      display: block;
+    }
+    .map-block > img { object-fit: cover; }
+    /* tint mapbox / OSM tiles to fit editorial paper tone */
+    .map-block.tone-paper > img { filter: saturate(.36) contrast(.92) brightness(1.04); mix-blend-mode: multiply; }
+    .map-block.tone-ink > img   { filter: saturate(.18) brightness(.62); }
+    /* schematic mode: SVG drawn at viewBox 0 0 100 100, lon/lat pre-mapped to 0-100 */
+    .map-block > svg .map-coast { fill: none; stroke: var(--line); stroke-width: .4; }
+    .map-block > svg .map-road  { fill: none; stroke: var(--muted); stroke-width: .28; stroke-dasharray: 1.2 .8; opacity: .65; }
+    .map-block > svg .map-water { fill: var(--paper-2); }
+    .map-block > svg .map-grid  { stroke: var(--line); stroke-width: .15; opacity: .55; }
+
+    /* pins overlay — positioned by % coordinates */
+    .map-pin {
+      position: absolute;
+      width: 0; height: 0;
+      transform: translate(-50%, -50%);
+    }
+    .map-pin .dot {
+      position: absolute;
+      left: -7px; top: -7px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2px solid var(--paper);
+      box-shadow: 0 1px 4px rgba(20,18,14,.32);
+    }
+    .map-pin.accent .dot { background: var(--accent); }
+    .map-pin .line {
+      position: absolute;
+      left: 8px; top: 0;
+      width: 32px; height: 1px;
+      background: var(--ink);
+      opacity: .5;
+    }
+    .map-pin.left .line { left: auto; right: 8px; }
+    .map-pin .card {
+      position: absolute;
+      left: 44px; top: -22px;
+      min-width: 86px;
+      padding: 8px 10px;
+      background: rgba(245,241,232,.94);
+      box-shadow: 0 0 0 1px var(--line);
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .map-pin.left .card { left: auto; right: 44px; }
+    .map-pin .card .name {
+      font-family: var(--serif-zh);
+      font-size: 16px;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .map-pin .card .meta {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .map-pin.accent .card .name { color: var(--accent); }
+
+    .map-legend {
+      position: absolute;
+      left: 14px; bottom: 14px;
+      z-index: 3;
+      background: rgba(245,241,232,.92);
+      padding: 8px 12px;
+      box-shadow: 0 0 0 1px var(--line);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .map-legend.tr { left: auto; right: 14px; top: 14px; bottom: auto; }
+
+    /* ---------- 10. Editorial components ---------- */
+    .callout {
+      border-left: 3px solid var(--accent);
+      padding: 18px 28px;
+      font-family: var(--serif-zh);
+      font-style: italic;
+      font-size: 36px;
+      line-height: 1.35;
+      color: var(--ink);
+      background: var(--paper-2);
+    }
+    .callout .callout-src {
+      display: block;
+      margin-top: 18px;
+      font-style: normal;
+      font-family: var(--mono);
+      font-size: 20px;
+      letter-spacing: .12em;
+      color: var(--muted);
+    }
+
+    .ledger { display: flex; flex-direction: column; }
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 96px 1fr auto;
+      gap: 24px;
+      align-items: baseline;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .ledger-row .ledger-nb {
+      font-family: var(--mono);
+      font-size: 28px;
+      color: var(--accent);
+      letter-spacing: .08em;
+    }
+    .ledger-row .ledger-title {
+      font-family: var(--serif-zh);
+      font-weight: 500;
+      font-size: 42px;
+      letter-spacing: .02em;
+      color: var(--ink);
+    }
+    .ledger-row .ledger-note {
+      font-family: var(--serif-zh);
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 1.55;
+      color: rgba(var(--ink-rgb), .72);
+    }
+
+    .marginalia {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 48px;
+    }
+    .marginalia .mg-col {
+      border-left: 1px solid var(--line);
+      padding-left: 24px;
+    }
+    .marginalia .mg-col p {
+      font-family: var(--mono);
+      font-size: 20px;
+      letter-spacing: .04em;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+
+    .pipeline-v { display: flex; flex-direction: column; gap: 28px; }
+    .pipeline-v .step {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 28px;
+      align-items: baseline;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .pipeline-v .step:last-child { border-bottom: 0; }
+    .pipeline-v .step-nb {
+      font-family: var(--mono);
+      font-size: 32px;
+      color: var(--accent);
+    }
+    .pipeline-v .step-title {
+      font-family: var(--serif-zh);
+      font-weight: 500;
+      font-size: 40px;
+      letter-spacing: .02em;
+      margin: 0 0 8px;
+    }
+    .pipeline-v .step-desc {
+      font-family: var(--serif-zh);
+      font-weight: 400;
+      font-size: 24px;
+      line-height: 1.6;
+      color: rgba(var(--ink-rgb), .72);
+      margin: 0;
+    }
+
+    .beforeafter {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 32px;
+      height: 100%;
+    }
+    .beforeafter .ba-block {
+      padding: 32px;
+      background: var(--paper-2);
+      border-left: 3px solid var(--accent);
+    }
+    .beforeafter .ba-block.before { opacity: .68; }
+
+    /* ---------- 11. Pair preview frame ---------- */
+    .pair-preview {
+      width: 2400px;
+      min-height: 1180px;
+      background: var(--paper-2);
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 2100px 1080px;
+      grid-template-rows: 900px 1080px;
+      gap: 48px;
+      align-content: center;
+      justify-content: center;
+    }
+    .pair-preview .preview-wide   { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
+    .pair-preview .preview-square { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+    .pair-preview .preview-label {
+      font-family: var(--mono);
+      font-size: 20px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* ---------- 12. Per-poster mounting helpers ---------- */
+    .poster .corner-tl,
+    .poster .corner-tr,
+    .poster .corner-bl,
+    .poster .corner-br {
+      position: absolute;
+      font-family: var(--mono);
+      font-size: 18px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      z-index: 3;
+    }
+    .poster.xhs .corner-tl,
+    .poster.square .corner-tl { left: 88px; top: 56px; }
+    .poster.xhs .corner-tr,
+    .poster.square .corner-tr { right: 88px; top: 56px; }
+    .poster.xhs .corner-bl,
+    .poster.square .corner-bl { left: 88px; bottom: 56px; }
+    .poster.xhs .corner-br,
+    .poster.square .corner-br { right: 88px; bottom: 56px; }
+    .poster.wide .corner-tl { left: 120px; top: 56px; }
+    .poster.wide .corner-tr { right: 120px; top: 56px; }
+    .poster.wide .corner-bl { left: 120px; bottom: 56px; }
+    .poster.wide .corner-br { right: 120px; bottom: 56px; }
+  </style>
+  <style id="a0-custom">
+    /* A0 V9 — editorial extensions. Every colour is semantic:
+       cobalt = verified search structure; coral = misleading/risk;
+       teal = exploration/healthy diversity. */
+    :root { --risk:#d7654b; --explore:#278b8a; --pale-blue:#d7e1ec; --pale-teal:#dceeed; --pale-risk:#f4dfd8; }
+    .a0-page .content { display:flex; flex-direction:column; }
+    .a0-page .issue-row { margin-bottom:34px; }
+    .a0-page .kicker { margin-bottom:14px; }
+    .a0-page .lead { margin-bottom:0; }
+    .a0-page .h-xl { font-size:78px; margin-bottom:20px; }
+    .a0-page .h-display { font-size:104px; line-height:1.04; margin-bottom:18px; }
+    .a0-page .label-tight { font-family:var(--mono); font-size:18px; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); }
+    .a0-page .accent-word { color:var(--accent); }
+    .a0-page .risk-word { color:var(--risk); }
+    .a0-page .teal-word { color:var(--explore); }
+    .a0-page .foot-note { margin-top:auto; border-top:1px solid var(--line); padding-top:18px; display:flex; justify-content:space-between; gap:20px; font-family:var(--mono); font-size:18px; letter-spacing:.09em; color:var(--muted); }
+    .a0-page .foot-note strong { font-weight:500; color:var(--ink); }
+
+    /* P1 cover */
+    .cover-page .hero-figure { height:530px; margin-top:22px; background:var(--paper-2); overflow:hidden; }
+    .cover-page .hero-figure img { width:100%; height:100%; display:block; object-fit:cover; object-position:center 74%; }
+    .cover-page .budget-row { display:flex; align-items:center; gap:18px; margin-top:24px; }
+    .cover-page .budget-mark { font-family:var(--mono); color:var(--accent); font-size:22px; letter-spacing:.12em; }
+    .cover-page .budget-dots { display:flex; gap:8px; flex-wrap:wrap; max-width:340px; }
+    .cover-page .budget-dots i { width:16px; height:16px; display:block; background:var(--accent); border-radius:50%; }
+    .cover-page .budget-copy { font-family:var(--serif-zh); font-size:25px; line-height:1.45; color:rgba(var(--ink-rgb),.82); }
+
+    /* Selected Image V2 main visuals. Their text-free spatial relation is the
+       visual center; browser-set Chinese names the precise mechanism around it. */
+    .ai-visual-main { display:block; width:100%; height:100%; object-fit:cover; }
+    .ai-visual-main.portrait-center { object-position:center 55%; }
+
+    /* P2 ledger */
+    .model-card { display:none; }
+    .p2-figure { height:230px; margin:14px 0 12px; overflow:hidden; background:var(--paper-2); }
+    .p2-figure img { object-position:center 61%; }
+    .model-card code { font-family:var(--mono); font-size:26px; color:var(--accent); }
+    .model-card span { font-family:var(--serif-zh); font-size:24px; color:var(--muted); }
+    .component-ledger .ledger-row { grid-template-columns:78px 225px 1fr; align-items:start; padding:13px 0; }
+    .component-ledger .ledger-nb { font-size:24px; }
+    .component-ledger .ledger-title { font-size:36px; line-height:1.3; }
+    .component-ledger .ledger-note { font-size:23px; padding-top:3px; }
+    .budget-strip { margin-top:24px; background:var(--pale-blue); border-left:4px solid var(--accent); padding:20px 24px; display:flex; justify-content:space-between; gap:24px; align-items:center; }
+    .budget-strip b { font-family:var(--serif-zh); font-size:30px; font-weight:500; }
+    .budget-strip span { font-family:var(--serif-zh); font-size:23px; line-height:1.45; color:rgba(var(--ink-rgb),.78); }
+
+    /* P3 three strategies */
+    .strategy-figure { margin:18px 0 18px; padding:24px 0 4px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .strategy-map { width:100%; height:330px; display:none; }
+    .strategy-map * { display:none; }
+    .strategy-figure .ai-visual-main { height:330px; object-position:center 56%; }
+    .strategy-ledger .ledger-row { grid-template-columns:96px 190px 1fr; align-items:start; padding:16px 0; }
+    .strategy-ledger .ledger-title { font-size:32px; }
+    .strategy-ledger .ledger-note { font-size:22px; }
+    .strategy-ledger .ledger-row:nth-child(1) .ledger-nb { color:var(--muted); }
+    .strategy-ledger .ledger-row:nth-child(2) .ledger-nb { color:var(--risk); }
+    .strategy-ledger .ledger-row:nth-child(3) .ledger-nb { color:var(--explore); }
+
+    /* P4 terrain */
+    svg.terrain-hero { display:none; }
+    svg.terrain-hero * { display:none; }
+    .terrain-ai-figure { width:100%; height:365px; margin:14px 0 28px; overflow:hidden; background:var(--paper-2); }
+    .terrain-ai-figure .ai-visual-main { object-position:center 58%; }
+    .terrain-grid { display:grid; grid-template-columns:repeat(5,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .terrain-cell { min-height:170px; padding:20px 12px 16px; border-right:1px solid var(--line); }
+    .terrain-cell:last-child { border-right:0; }
+    .terrain-cell svg { display:block; width:100%; height:68px; margin-bottom:14px; }
+    .terrain-cell b { display:block; font-family:var(--serif-zh); font-size:25px; font-weight:500; margin-bottom:5px; }
+    .terrain-cell span { display:block; font-family:var(--serif-zh); font-size:18px; line-height:1.45; color:var(--muted); }
+    .terrain-note { margin-top:24px; font-family:var(--serif-zh); font-size:24px; line-height:1.55; color:rgba(var(--ink-rgb),.78); }
+
+    /* P5 diversity */
+    .diversity-stage { position:relative; min-height:510px; margin:18px 0 22px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:28px 0 18px; }
+    .diversity-stage svg { display:none; }
+    .diversity-stage svg * { display:none; }
+    .diversity-stage .ai-visual-main { position:absolute; inset:126px 0 74px; width:100%; height:310px; object-position:center 50%; z-index:0; opacity:.94; }
+    .diversity-head { display:grid; grid-template-columns:1fr 1fr; gap:70px; position:relative; z-index:1; }
+    .diversity-head h3 { margin:0; font-family:var(--serif-zh); font-size:38px; font-weight:500; }
+    .diversity-head p { margin:8px 0 0; font-family:var(--serif-zh); font-size:21px; color:var(--muted); }
+    .diversity-bottom { position:absolute; bottom:20px; left:0; right:0; display:grid; grid-template-columns:1fr 1fr; gap:70px; }
+    .diversity-bottom span { font-family:var(--mono); font-size:18px; letter-spacing:.08em; color:var(--muted); }
+    .diversity-copy { display:grid; grid-template-columns:1fr 1fr; gap:56px; }
+    .diversity-copy p { margin:0; font-family:var(--serif-zh); font-size:24px; line-height:1.55; }
+
+    /* P6 explore/exploit */
+    .budget-stage { position:relative; min-height:500px; margin:16px 0 24px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .budget-stage svg { display:none; }
+    .budget-stage svg * { display:none; }
+    .budget-stage .ai-visual-main { width:100%; height:500px; object-position:center 58%; }
+    .budget-caption { display:grid; grid-template-columns:1fr 1fr; gap:44px; margin-top:4px; }
+    .budget-caption h3 { margin:0 0 8px; font-family:var(--serif-zh); font-size:35px; font-weight:500; }
+    .budget-caption p { margin:0; font-family:var(--serif-zh); font-size:23px; line-height:1.5; color:rgba(var(--ink-rgb),.8); }
+    .budget-caption .explore h3 { color:var(--explore); }
+    .budget-caption .exploit h3 { color:var(--accent); }
+    .trigger-row { margin-top:26px; display:flex; gap:18px; align-items:stretch; }
+    .trigger { flex:1; padding:15px 18px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-family:var(--serif-zh); font-size:22px; line-height:1.4; }
+    .trigger b { font-weight:500; color:var(--accent); }
+
+    /* P7 engineering loop */
+    .loop-page .loop-figure { height:360px; margin:12px 0 20px; background:var(--paper-2); overflow:hidden; }
+    .loop-page .loop-figure img { width:100%; height:100%; display:block; object-fit:cover; object-position:center 50%; }
+    .compact-pipeline { margin-top:10px; }
+    .compact-pipeline .step { grid-template-columns:66px 1fr; gap:20px; padding-bottom:16px; }
+    .compact-pipeline .step-nb { font-size:25px; }
+    .compact-pipeline .step-title { font-size:30px; margin-bottom:3px; }
+    .compact-pipeline .step-desc { font-size:21px; line-height:1.45; }
+    .hard-gate { margin-top:14px; border-left:4px solid var(--risk); padding:13px 18px; font-family:var(--serif-zh); font-size:23px; line-height:1.5; color:rgba(var(--ink-rgb),.86); background:var(--pale-risk); }
+    .hard-gate b { color:var(--risk); font-weight:500; }
+
+    /* V8: one compact retrieval cue per page. It increases memory density
+       without turning the editorial page into a grid of mini-cards. */
+    .memory-anchor { margin-top:22px; padding-top:14px; border-top:1px solid var(--line); display:grid; grid-template-columns:170px 1fr; gap:20px; align-items:start; }
+    .memory-anchor b { font-family:var(--mono); font-size:17px; letter-spacing:.08em; color:var(--accent); font-weight:500; }
+    .memory-anchor span { font-family:var(--serif-zh); font-size:21px; line-height:1.42; color:rgba(var(--ink-rgb),.84); }
+    .memory-anchor code { font-family:var(--mono); font-size:20px; color:var(--accent); white-space:nowrap; }
+
+    /* Every layout gets a quiet, material layer; it is not decoration but part
+       of this deck's editorial identity. */
+    .a0-page .paper-wash { opacity:.76; }
+  </style>
+</head>
+<body>
+  <!-- THEME_OVERRIDE
+       Change <html data-theme="…"> above to:
+       ink-classic | indigo-porcelain | forest-ink | kraft-paper | dune | midnight-ink
+  -->
+  <main class="sheet">
+
+    <!-- A0 V9 · approved regression deck · all Chinese is browser typeset. -->
+
+    <!-- Page 01 · M01 cover. Subject map: the generated landscape occupies the
+         lower 65%; no text overlaps it. Its safe title zone is the separate top block. -->
+    <section class="poster xhs a0-page cover-page" id="xhs-01">
+      <canvas class="mag-bg" data-bg="ink-flow"></canvas>
+      <div class="paper-wash"></div><div class="grain"></div>
+      <div class="content">
+        <div class="issue-row"><span>A0 · 搜索总览</span><span class="dot"></span><span>01 / 07</span></div>
+        <p class="kicker">Evolutionary search</p>
+        <h1 class="h-display">优化不是<br>多试几次</h1>
+        <p class="lead">每次运行都昂贵；关键是让一次评测的结果，改变下一次尝试。</p>
+        <figure class="frame-img r-16x10 hero-figure">
+          <img data-ai-visual-page="01" src="assets/01-main-visual.png" alt="有限预算下的多峰搜索地形" style="object-position:center 59%">
+        </figure>
+        <div class="budget-row">
+          <span class="budget-mark">12× TRY</span>
+          <span class="budget-dots" aria-label="有限的评估预算"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="budget-copy">预算有限时，稀缺的不是想法，<br>而是可验证的实验机会。</span>
+        </div>
+        <div class="memory-anchor"><b>记忆锚点</b><span><code>提案 → 评估 → 记忆 → 再选择</code>；预算 B 限制这条闭环能跑几次。</span></div>
+      </div>
+      <div class="issue-strip"><span>目标：当前最佳合法解</span><span>—</span><span>不承诺全局最优</span></div>
+    </section>
+
+    <!-- Page 02 · M08 tall ledger -->
+    <section class="poster xhs a0-page" id="xhs-02">
+      <canvas class="mag-bg" data-bg="ink-flow"></canvas>
+      <div class="paper-wash"></div><div class="grain"></div>
+      <div class="content">
+        <div class="issue-row"><span>A0 · 建模</span><span class="dot"></span><span>02 / 07</span></div>
+        <p class="kicker">The problem contract</p>
+        <h2 class="h-xl">先区分<br>合法与更好</h2>
+        <p class="lead">先定义什么不能变，再定义怎样算提升；否则“更快”也可能是作弊。</p>
+        <figure class="frame-img p2-figure">
+          <img class="ai-visual-main portrait-center" data-ai-visual-page="02" src="assets/02-main-visual.png" alt="候选、约束、评分和搜索空间组成的优化工作台">
+        </figure>
+        <div class="ledger component-ledger">
+          <div class="ledger-row"><span class="ledger-nb">01</span><span class="ledger-title">候选解</span><span class="ledger-note">一份待验证的程序版本，而不只是一个想法。</span></div>
+          <div class="ledger-row"><span class="ledger-nb">02</span><span class="ledger-title">搜索空间</span><span class="ledger-note">允许改什么、不能改什么：例如不可改公开 API。</span></div>
+          <div class="ledger-row"><span class="ledger-nb">03</span><span class="ledger-title">约束</span><span class="ledger-note">能导入、输出正确、通过测试；失败就没有排名资格。</span></div>
+          <div class="ledger-row"><span class="ledger-nb">04</span><span class="ledger-title">目标函数</span><span class="ledger-note">只在合法候选之间比较时间、内存或综合表现。</span></div>
+          <div class="ledger-row"><span class="ledger-nb">05</span><span class="ledger-title">搜索算子</span><span class="ledger-note">Prompt＋LLM＋父代与反馈，决定下一版怎样产生。</span></div>
+        </div>
+        <div class="budget-strip"><b>评估顺序</b><span>先过滤不合法，再比较表现；预算决定能看多少证据。</span></div>
+        <div class="memory-anchor"><b>优化写法</b><span><code>max f(x)</code>，但前提是 <code>x∈S</code> 且 <code>C(x)=pass</code>；速度不是脱离约束的分数。</span></div>
+      </div>
+      <div class="issue-strip"><span>先定义评估</span><span>—</span><span>再谈算法</span></div>
+    </section>
+
+    <!-- Page 03 · M03 split plus one shared terrain graphic -->
+    <section class="poster xhs a0-page" id="xhs-03">
+      <canvas class="mag-bg" data-bg="ink-flow"></canvas>
+      <div class="paper-wash"></div><div class="grain"></div>
+      <div class="content">
+        <div class="issue-row"><span>A0 · 策略</span><span class="dot"></span><span>03 / 07</span></div>
+        <p class="kicker">Same mountain · different moves</p>
+        <h2 class="h-xl">下一步该从<br>哪里找？</h2>
+        <p class="lead">三种策略的差别，在于保留多少历史、走多远，以及愿意承担什么风险。</p>
+        <figure class="strategy-figure">
+          <img class="ai-visual-main portrait-center" data-ai-visual-page="03" src="assets/03-main-visual.png" alt="同一山地上的随机搜索、爬山法和种群搜索">
+          <svg class="strategy-map" viewBox="0 0 900 330" role="img" aria-label="同一地形上的随机、爬山和种群三种搜索路线">
+            <path d="M0 258 C70 215 102 267 175 200 C250 132 305 237 380 178 C440 132 475 198 540 148 C610 92 670 220 750 124 C810 78 855 140 900 98" fill="none" stroke="#0A1F3D" stroke-width="3" opacity=".65"/>
+            <path d="M0 294 C85 245 160 293 240 237 C315 183 388 278 468 219 C560 154 630 278 710 194 C790 111 835 193 900 152" fill="none" stroke="#315D93" stroke-width="2" opacity=".35"/>
+            <path d="M34 285 L172 246 L302 282 L450 205 L585 238 L760 135" fill="none" stroke="#738595" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 16"/>
+            <circle cx="34" cy="285" r="8" fill="#738595"/><circle cx="172" cy="246" r="8" fill="#738595"/><circle cx="302" cy="282" r="8" fill="#738595"/><circle cx="450" cy="205" r="8" fill="#738595"/><circle cx="585" cy="238" r="8" fill="#738595"/><circle cx="760" cy="135" r="8" fill="#738595"/>
+            <path d="M215 260 C270 236 311 216 351 187 C382 165 400 151 430 151" fill="none" stroke="#D7654B" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="215" cy="260" r="9" fill="#D7654B"/><circle cx="285" cy="229" r="9" fill="#D7654B"/><circle cx="355" cy="184" r="9" fill="#D7654B"/><circle cx="430" cy="151" r="9" fill="#D7654B"/>
+            <path d="M112 274 C205 230 290 247 360 190 C430 135 520 190 602 152 C667 122 732 154 835 88" fill="none" stroke="#278B8A" stroke-width="5" stroke-linecap="round"/>
+            <path d="M112 274 C132 235 150 220 190 205 M290 247 C300 214 328 188 360 190 M520 190 C540 168 568 160 602 152 M732 154 C760 120 805 111 835 88" fill="none" stroke="#278B8A" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="112" cy="274" r="8" fill="#278B8A"/><circle cx="190" cy="205" r="8" fill="#278B8A"/><circle cx="290" cy="247" r="8" fill="#278B8A"/><circle cx="360" cy="190" r="8" fill="#278B8A"/><circle cx="520" cy="190" r="8" fill="#278B8A"/><circle cx="602" cy="152" r="8" fill="#278B8A"/><circle cx="732" cy="154" r="8" fill="#278B8A"/><circle cx="835" cy="88" r="8" fill="#278B8A"/>
+          </svg>
+        </figure>
+        <div class="ledger strategy-ledger">
+          <div class="ledger-row"><span class="ledger-nb">A</span><span class="ledger-title">随机搜索</span><span class="ledger-note">全空间独立抽样；覆盖广，但会丢掉历史经验。</span></div>
+          <div class="ledger-row"><span class="ledger-nb">B</span><span class="ledger-title">爬山法</span><span class="ledger-note">围绕当前好解小改；验证快，却可能被局部峰困住。</span></div>
+          <div class="ledger-row"><span class="ledger-nb">C</span><span class="ledger-title">种群搜索</span><span class="ledger-note">多份候选并行受评；用不同路线降低押错风险。</span></div>
+        </div>
+        <div class="memory-anchor"><b>三种状态</b><span>随机：不记历史；爬山：只看 <code>N(x)</code>；种群：维护 <code>Pₜ</code> 的多个起点。</span></div>
+      </div>
+      <div class="issue-strip"><span>灰：不记历史</span><span>—</span><span>橙：只爬附近</span><span>—</span><span>青：多路线</span></div>
+    </section>
+
+    <!-- Page 04 · local versus global, plus terrain taxonomy -->
+    <section class="poster xhs a0-page" id="xhs-04">
+      <canvas class="mag-bg" data-bg="ink-flow"></canvas>
+      <div class="paper-wash"></div><div class="grain"></div>
+      <div class="content">
+        <div class="issue-row"><span>A0 · 陷阱</span><span class="dot"></span><span>04 / 07</span></div>
+        <p class="kicker">Fitness landscape</p>
+        <h2 class="h-xl">高分为何会<br>误导搜索？</h2>
+        <p class="lead"><span class="risk-word">局部更好</span>，不等于整个空间最好；有时分数本身也不可信。</p>
+        <figure class="terrain-ai-figure">
+          <img class="ai-visual-main portrait-center" data-ai-visual-page="04" src="assets/04-main-visual.png" alt="局部峰、平台和远处更高峰组成的适应度地形">
+        </figure>
+        <svg class="terrain-hero" viewBox="0 0 900 365" role="img" aria-label="局部峰和全局峰的对比">
+          <path d="M0 335 C75 292 112 335 178 277 C225 236 262 273 308 204 C354 135 410 276 478 244 C543 212 583 174 630 100 C690 6 748 253 804 218 C846 192 869 230 900 198 L900 365 L0 365Z" fill="#D7E1EC"/>
+          <path d="M0 335 C75 292 112 335 178 277 C225 236 262 273 308 204 C354 135 410 276 478 244 C543 212 583 174 630 100 C690 6 748 253 804 218 C846 192 869 230 900 198" fill="none" stroke="#0A1F3D" stroke-width="4"/>
+          <path d="M75 344 C142 306 201 315 270 253 C330 199 390 286 464 251 C536 217 584 189 636 112 C690 39 762 254 840 213" fill="none" stroke="#315D93" stroke-width="2" opacity=".55"/>
+          <path d="M150 338 C233 284 279 286 332 219 C384 154 420 288 493 253 C563 219 610 188 650 127 C705 48 776 250 872 207" fill="none" stroke="#315D93" stroke-width="2" opacity=".35"/>
+          <path d="M160 314 C216 280 268 262 308 204" fill="none" stroke="#D7654B" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="308" cy="204" r="12" fill="#D7654B"/><path d="M308 204 l0 -55 l32 15 l-32 15" fill="#D7654B"/>
+          <path d="M470 265 C530 220 584 184 630 100" fill="none" stroke="#315D93" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="630" cy="100" r="12" fill="#315D93"/><path d="M630 100 l0 -55 l32 15 l-32 15" fill="#315D93"/>
+          <line x1="308" y1="146" x2="224" y2="92" stroke="#D7654B" stroke-width="2"/><line x1="630" y1="46" x2="728" y2="42" stroke="#315D93" stroke-width="2"/>
+          <g fill="#0A1F3D" font-family="Noto Serif SC, STSong, serif" font-size="28"><text x="66" y="86">局部峰</text><text x="735" y="48">全局峰</text></g>
+        </svg>
+        <div class="terrain-grid">
+          <div class="terrain-cell"><svg viewBox="0 0 100 70"><path d="M4 62 Q50 10 96 62" fill="none" stroke="#315D93" stroke-width="3"/></svg><b>单峰</b><span>附近改动常有方向</span></div>
+          <div class="terrain-cell"><svg viewBox="0 0 100 70"><path d="M3 62 Q22 28 42 62 Q60 8 97 62" fill="none" stroke="#315D93" stroke-width="3"/></svg><b>多峰</b><span>不同起点<br>通往不同峰</span></div>
+          <div class="terrain-cell"><svg viewBox="0 0 100 70"><path d="M3 62 L17 35 L27 55 L42 15 L53 52 L67 24 L80 54 L97 19" fill="none" stroke="#315D93" stroke-width="3"/></svg><b>崎岖</b><span>小改动也会大起伏</span></div>
+          <div class="terrain-cell"><svg viewBox="0 0 100 70"><path d="M4 62 Q24 25 40 38 L69 38 Q82 39 96 12" fill="none" stroke="#315D93" stroke-width="3"/></svg><b>平台</b><span>短时没有<br>方向信号</span></div>
+          <div class="terrain-cell"><svg viewBox="0 0 100 70"><path d="M4 62 Q26 15 47 44 Q68 68 96 8" fill="none" stroke="#D7654B" stroke-width="3"/></svg><b>欺骗性</b><span>看似上升<br>却远离高峰</span></div>
+        </div>
+        <p class="terrain-note">代码里的“附近”由允许的修改规则定义。卡住时先查三件事：<span class="accent-word">算子太小、评分太噪、目标漏项</span>。</p>
+        <div class="memory-anchor"><b>局部最优</b><span><code>∀y∈N(x), f(y)≤f(x)</code>；它只说明当前一步跳不出去，不说明没有更高峰。</span></div>
+      </div>
+      <div class="issue-strip"><span>局部最优</span><span>≠</span><span>全局最优</span></div>
+    </section>
+
+    <!-- Page 05 · diversity versus collapse -->
+    <section class="poster xhs a0-page" id="xhs-05">
+      <canvas class="mag-bg" data-bg="ink-flow"></canvas>
+      <div class="paper-wash"></div><div class="grain"></div>
+      <div class="content">
+        <div class="issue-row"><span>A0 · 多样性</span><span class="dot"></span><span>05 / 07</span></div>
+        <p class="kicker">Population = option value</p>
+        <h2 class="h-xl">种群为何要<br>留不同答案？</h2>
+        <p class="lead">重点不是“人多”，而是把不同假设留到下一轮，不把预算押给一个冠军。</p>
+        <div class="diversity-stage">
+          <img class="ai-visual-main portrait-center" data-ai-visual-page="05" src="assets/05-main-visual.png" alt="保留不同候选与种群坍缩的对比">
+          <div class="diversity-head">
+            <div><h3>保留分歧</h3><p>多个候选，继续探索不同路线。</p></div>
+            <div><h3 class="risk-word">只复制冠军</h3><p>所有候选，越来越像同一份答案。</p></div>
+          </div>
+          <svg viewBox="0 0 900 280" role="img" aria-label="多样性保留与种群坍缩的对比">
+            <g fill="none" stroke-linecap="round">
+              <path d="M50 228 C160 213 170 60 305 70 C398 76 360 220 432 240" stroke="#278B8A" stroke-width="7"/>
+              <path d="M50 228 C178 240 200 184 308 174 C390 167 389 70 448 55" stroke="#315D93" stroke-width="7"/>
+              <path d="M50 228 C124 171 205 238 306 244 C386 248 422 182 456 150" stroke="#D7654B" stroke-width="7"/>
+              <path d="M492 230 C568 208 633 188 708 116 C758 68 812 56 860 42" stroke="#315D93" stroke-width="8"/>
+              <path d="M492 230 C569 214 640 185 708 116 C760 69 812 56 860 42" stroke="#315D93" stroke-width="8" opacity=".54"/>
+              <path d="M492 230 C570 220 649 188 708 116 C758 70 814 58 860 42" stroke="#315D93" stroke-width="8" opacity=".28"/>
+              <path d="M472 48 V246" stroke="#0A1F3D" stroke-width="1" opacity=".25"/>
+            </g>
+            <g fill="#278B8A"><circle cx="50" cy="228" r="10"/><circle cx="305" cy="70" r="10"/><circle cx="308" cy="174" r="10"/><circle cx="306" cy="244" r="10"/></g>
+            <g fill="#315D93"><circle cx="492" cy="230" r="10"/><circle cx="708" cy="116" r="10"/><circle cx="860" cy="42" r="10"/></g>
+          </svg>
+          <div class="diversity-bottom"><span>不同父代 · 不同结构 · 不同方向</span><span>同一父代 · 同一思路 · 风险一起复制</span></div>
+        </div>
+        <div class="diversity-copy"><p><span class="teal-word">Archive</span>不只存最高分，也存差异、父代和失败反馈；这样每次试错都能复用。</p><p>如果只复制冠军，错误假设会被反复强化。这就是<span class="risk-word">种群坍缩</span>。</p></div>
+        <div class="memory-anchor"><b>种群循环</b><span><code>Pₜ → 变体 → evaluator → archive → Pₜ₊₁</code>；archive 同时保留质量、差异与谱系。</span></div>
+      </div>
+      <div class="issue-strip"><span>多样性</span><span>—</span><span>不是噪声，是备选路线</span></div>
+    </section>
+
+    <!-- Page 06 · explore or exploit -->
+    <section class="poster xhs a0-page" id="xhs-06">
+      <canvas class="mag-bg" data-bg="ink-flow"></canvas>
+      <div class="paper-wash"></div><div class="grain"></div>
+      <div class="content">
+        <div class="issue-row"><span>A0 · 预算</span><span class="dot"></span><span>06 / 07</span></div>
+        <p class="kicker">Explore · exploit</p>
+        <h2 class="h-xl">预算应该<br>押在哪里？</h2>
+        <p class="lead">探索向<span class="teal-word">未知</span>购买信息；利用把<span class="accent-word">已知优势</span>做深；两边都消耗评估预算。</p>
+        <div class="budget-stage">
+          <img class="ai-visual-main portrait-center" data-ai-visual-page="06" src="assets/06-main-visual.png" alt="探索新路径与利用已验证高峰的预算分流">
+          <svg viewBox="0 0 900 500" role="img" aria-label="探索和利用如何分配有限评估预算">
+            <path d="M30 420 C95 346 126 398 194 314 C252 240 302 343 360 280" fill="none" stroke="#278B8A" stroke-width="4"/>
+            <path d="M28 452 C102 395 175 432 238 355 C298 282 352 360 407 318" fill="none" stroke="#278B8A" stroke-width="2" opacity=".5"/>
+            <path d="M515 418 C590 368 615 394 668 276 C710 180 756 165 816 80" fill="none" stroke="#315D93" stroke-width="5"/>
+            <path d="M510 450 C604 402 648 402 702 292 C746 205 785 185 848 100" fill="none" stroke="#315D93" stroke-width="2" opacity=".55"/>
+            <path d="M145 440 C210 363 275 323 353 290" fill="none" stroke="#278B8A" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 18"/>
+            <path d="M590 440 C651 390 692 318 748 170" fill="none" stroke="#315D93" stroke-width="8" stroke-linecap="round"/>
+            <g fill="#278B8A"><circle cx="95" cy="386" r="10"/><circle cx="165" cy="329" r="10"/><circle cx="236" cy="348" r="10"/><circle cx="353" cy="290" r="10"/></g>
+            <g fill="#315D93"><circle cx="590" cy="440" r="10"/><circle cx="651" cy="390" r="10"/><circle cx="702" cy="292" r="10"/><circle cx="748" cy="170" r="10"/></g>
+            <g transform="translate(382 86)"><rect width="136" height="108" fill="#F2F4F5" stroke="#0A1F3D" stroke-width="2"/><text x="68" y="44" text-anchor="middle" fill="#0A1F3D" font-family="IBM Plex Mono, monospace" font-size="18">EVALUATION</text><text x="68" y="77" text-anchor="middle" fill="#315D93" font-family="Noto Serif SC, STSong, serif" font-size="34">预算</text></g>
+            <path d="M450 194 C420 238 367 248 320 254" fill="none" stroke="#278B8A" stroke-width="3"/><path d="M450 194 C480 245 548 265 600 292" fill="none" stroke="#315D93" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="budget-caption"><div class="explore"><h3>探索</h3><p>陌生区域、差异父代与大胆改法；为了发现新高峰。</p></div><div class="exploit"><h3>利用</h3><p>沿已验证路径<br>把好路走深。</p></div></div>
+        <div class="trigger-row"><div class="trigger"><b>候选趋同 / 改进停滞</b><br>→ 换父代、扩大改动，增加探索</div><div class="trigger"><b>优势稳定 / 预算很紧</b><br>→ 深挖已验证方向；异常高分先复测</div></div>
+        <div class="memory-anchor"><b>控制规则</b><span>进步或多样性↓→探索；噪声↑→复测；稳定优势＋预算紧→利用。</span></div>
+      </div>
+      <div class="issue-strip"><span>没有永远正确的 50:50</span><span>—</span><span>要随证据调整</span></div>
+    </section>
+
+    <!-- Page 07 · professional case rendered as an editorial evidence path. -->
+    <section class="poster xhs a0-page loop-page" id="xhs-07">
+      <canvas class="mag-bg" data-bg="ink-flow"></canvas>
+      <div class="paper-wash"></div><div class="grain"></div>
+      <div class="content">
+        <div class="issue-row"><span>A0 · 工程闭环</span><span class="dot"></span><span>07 / 07</span></div>
+        <p class="kicker">OpenEvolve · executable evidence loop</p>
+        <h2 class="h-xl">一个候选如何<br>证明自己？</h2>
+        <p class="lead"><span class="accent-word">LLM 只负责提出候选</span>；外部 evaluator 用测试与可重复 benchmark 决定它能否留下。</p>
+        <figure class="frame-img r-16x10 loop-figure">
+          <img data-ai-visual-page="07" src="assets/07-main-visual-v2.png" alt="候选程序、外部沙箱、测量和档案库组成的工程闭环">
+        </figure>
+        <div class="pipeline-v compact-pipeline">
+          <div class="step"><div class="step-nb">01</div><div><h3 class="step-title">从父代提出变体</h3><p class="step-desc">Prompt＋父代代码＋失败反馈，产出可比较的程序 diff。</p></div></div>
+          <div class="step"><div class="step-nb">02</div><div><h3 class="step-title">正确性先于性能</h3><p class="step-desc">保序去重例子里，<code>list(set(xs))</code> 虽快却丢顺序；直接淘汰。</p></div></div>
+          <div class="step"><div class="step-nb">03</div><div><h3 class="step-title">把分数变成证据</h3><p class="step-desc">通过测试后才预热、多次 benchmark，记录延迟和内存原始值。</p></div></div>
+          <div class="step"><div class="step-nb">04</div><div><h3 class="step-title">Archive 不是排行榜</h3><p class="step-desc">保存 diff、父代、配置、seed、指标与报错；选高质量也保留差异。</p></div></div>
+        </div>
+        <div class="hard-gate" data-memory-anchor="true"><b>工程记忆：</b>LLM 是提案者，evaluator 是裁判，database 是记忆。记录的不是“一个高分”，而是 diff、父代、配置、原始指标与失败 artifact。</div>
+      </div>
+      <div class="issue-strip"><span>LLM = 提案者</span><span>—</span><span>Evaluator = 裁判</span><span>—</span><span>Database = 记忆</span></div>
+    </section>
+
+  </main>
+
+  <!-- Deterministic paper texture; visual text remains in browser HTML. -->
+  <script src="assets/paper-atmosphere.js"></script>
+  <script>
+    (function () {
+      function cssVarRgb(name, fallback) {
+        var raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        if (!raw) return fallback;
+        var parts = raw.split(',').map(function (x) { return parseInt(x.trim(), 10); });
+        return parts.length === 3 && parts.every(function (n) { return !isNaN(n); }) ? parts : fallback;
+      }
+      function mountAll() {
+        if (!window.PaperAtmosphere || !window.PaperAtmosphere.paint) return;
+        var ink    = cssVarRgb('--ink-rgb',    [10, 10, 11]);
+        var paper  = cssVarRgb('--paper-rgb',  [243, 240, 232]);
+        var accent = cssVarRgb('--accent-rgb', [17, 17, 17]);
+        document.querySelectorAll('canvas.mag-bg').forEach(function (c) {
+          window.PaperAtmosphere.paint(c, {
+            ink: ink,
+            paper: paper,
+            accent: accent,
+            strength: 0.32,
+            seed: 125
+          });
+        });
+      }
+      if (document.readyState === 'complete') mountAll();
+      else window.addEventListener('load', mountAll);
+    })();
+  </script>
+</body>
+</html>

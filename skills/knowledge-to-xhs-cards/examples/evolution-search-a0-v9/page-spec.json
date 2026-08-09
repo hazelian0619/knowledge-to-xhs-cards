@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "status": "published-example",
+  "deck_title": "A0｜从优化问题理解进化搜索与 OpenEvolve",
+  "page_count": 7,
+  "pages": [
+    {
+      "id": "01",
+      "html_id": "xhs-01",
+      "question": "有限试错里到底在找什么？",
+      "conclusion": "优化是在有限预算内找当前最好的合法候选，不是证明全局最优。",
+      "visual_structure": "terrain",
+      "memory_anchor": "提案 → 评估 → 记忆 → 再选择；预算 B 限制闭环次数。",
+      "boundary_statement": "“当前最好”只在预先固定的搜索空间、评估器和有限预算内成立；换算子、换测试或加预算，结论都可能变化。",
+      "ai_visual": {
+        "required": true,
+        "asset_file": "assets/01-main-visual.png",
+        "role": "在有限预算内把多峰、局部陷阱与多条可尝试路线放进同一空间。",
+        "subject": "一片多峰纸质山地、有限尝试筹码、青绿分散路线、珊瑚局部峰路线与远处高峰。",
+        "spatial_relation": "候选从同一低处出发；珊瑚路线停在较低近峰，青绿路线分散通向不同山脊，远处更高峰仍需跨越地形。",
+        "safe_text_zones": ["top 24%", "bottom 18%"],
+        "overlay_plan": "标题和核心问题在上方留白；预算解释与记忆锚点在下方，不压住路线、筹码或峰顶。",
+        "generation_prompt": "Text-free editorial teaching illustration for a vertical 3:4 Chinese knowledge carousel. Oblique bird's-eye multi-peak paper-cut mountain landscape: a small cluster of neutral candidate markers begins at the lower center; restrained teal routes fan toward separated ridges; one coral route climbs a tempting visibly lower near summit and stops; a distant taller indigo summit remains beyond a saddle; a few blank physical attempt tokens sit near the start. Make finite attempts, local trap and multiple directions clear. Bright quiet magazine art, tactile paper grain, restrained risograph texture, clean 2D spatial composition, indigo #0A1F3D and cobalt #315D93, teal #278B8A, coral #D7654B, off-white paper, gentle shadow, no glossy 3D. Reserve top 24% and bottom 18% for browser typography. No text, letters, numbers, formula, code, UI, watermark, logo, people, neon or stock collage.",
+        "avoid": ["text", "letters", "numbers", "formula", "watermark", "decorative people"]
+      },
+      "bridge_to_next": "既然候选要被评估，下一步必须定义合法与更好。",
+      "source_ids": ["OE", "AE"]
+    },
+    {
+      "id": "02",
+      "html_id": "xhs-02",
+      "question": "好究竟如何定义？",
+      "conclusion": "约束先筛选可用性，目标函数再在合法候选之间做排名。",
+      "visual_structure": "components",
+      "memory_anchor": "max f(x)，但前提是 x∈S 且 C(x)=pass。",
+      "boundary_statement": "约束、目标、允许修改范围与测量协议必须在搜索前明确；若中途改变它们，前后分数不可直接比较。",
+      "ai_visual": {
+        "required": true,
+        "asset_file": "assets/02-main-visual.png",
+        "role": "把候选、搜索空间、硬约束、目标函数和搜索算子的先后关系变成可见工作台。",
+        "subject": "候选程序砖块、珊瑚筛门、蓝色测量仪、浅青搜索场和编辑工具。",
+        "spatial_relation": "编辑工具产生候选；候选先穿过约束筛门，只有通过者才到测量仪；所有可能候选散布在共同搜索场中。",
+        "safe_text_zones": ["top 24%", "bottom 18%"],
+        "overlay_plan": "标题在上方；五个术语用下方与侧边短标签精确命名，不把文字压在筛门或测量仪上。",
+        "generation_prompt": "Text-free editorial teaching illustration for a vertical 3:4 Chinese knowledge carousel. A tactile editorial optimization workbench: at center an unlabeled indigo candidate-program tile; a clear coral gate or sieve filters it first; a calm blue unnumbered measuring instrument scores only a passed tile; a large pale teal field around the scene holds many possible blank tiles; a cobalt editing tool at one edge reshapes a tile into the next candidate. Make candidate → hard constraint → objective measurement → next variation physically obvious, without generic diagram arrows. Bright quiet magazine art, paper grain, restrained risograph, clean 2D spatial composition, indigo #0A1F3D, cobalt #315D93, teal #278B8A, coral #D7654B, off-white paper, gentle shadow. Reserve top 24% and bottom 18% clear. No text, letters, numbers, formulas, code, UI, watermark, logo, people, neon or stock collage.",
+        "avoid": ["text", "letters", "numbers", "formula", "UI cards", "watermark"]
+      },
+      "bridge_to_next": "明确比较规则后，才可比较不同搜索者如何提出下一版。",
+      "source_ids": ["OE"]
+    },
+    {
+      "id": "03",
+      "html_id": "xhs-03",
+      "question": "下一次该从哪里找？",
+      "conclusion": "随机、爬山和种群是在历史、范围与押错风险之间的不同分配。",
+      "visual_structure": "comparison",
+      "memory_anchor": "随机：不记历史；爬山：只看 N(x)；种群：维护 Pₜ 的多个起点。",
+      "boundary_statement": "三者只在同一搜索空间、同一评估器和近似相同预算下才可比较；种群搜索增加覆盖与维护成本，并不天然更快。",
+      "ai_visual": {
+        "required": true,
+        "asset_file": "assets/03-main-visual.png",
+        "role": "让读者在同一座山里看出三种策略怎样花预算，而非背三条定义。",
+        "subject": "同一多峰山地、灰色散点、珊瑚单一路径、青绿多条路径和共同出发区域。",
+        "spatial_relation": "灰点相隔很远且不连续；珊瑚路线只从一个起点登近峰；多个青绿起点并行覆盖不同山脊并保留替代方向。",
+        "safe_text_zones": ["top 24%", "bottom 18%"],
+        "overlay_plan": "上方提出比较问题；下方三条策略用短句对应灰、橙、青路线，图片内部不放标签。",
+        "generation_prompt": "Text-free editorial teaching illustration for a vertical 3:4 Chinese knowledge carousel. One continuous oblique multi-peak paper terrain compares three search strategies in exactly the same landscape: far left, small neutral markers scattered far apart with no coherent route; middle, a single coral route from the shared foothill climbs only to a nearby lower peak; right, three or four teal routes start from separate nearby positions and explore different ridges at once, including a taller distant indigo summit. Preserve one common starting region. Make coverage, history use and single-route risk visible through positions, never separate panels. Bright quiet magazine art, tactile paper grain, restrained risograph texture, clean 2D spatial composition, indigo #0A1F3D, cobalt #315D93, teal #278B8A, coral #D7654B, off-white paper, gentle shadow. Reserve top 24% and bottom 18% clear. No text, letters, numbers, formulas, code, labels, logo, watermark, people, neon or stock collage.",
+        "avoid": ["text", "letters", "numbers", "formula", "split-screen cards", "watermark"]
+      },
+      "bridge_to_next": "不同策略为何会失败，需要看候选空间的地形。",
+      "source_ids": ["OE"]
+    },
+    {
+      "id": "04",
+      "html_id": "xhs-04",
+      "question": "高分为何会误导搜索？",
+      "conclusion": "局部更好不等于整个空间最好，噪声和代理指标也可能让分数失真。",
+      "visual_structure": "terrain",
+      "memory_anchor": "∀y∈N(x), f(y)≤f(x) 只描述当前一步跳不出去。",
+      "boundary_statement": "局部最优总是相对于当前允许的邻域 N(x) 而言；地形是诊断隐喻，真实程序的评分还会受噪声、代理指标和测试覆盖影响。",
+      "ai_visual": {
+        "required": true,
+        "asset_file": "assets/04-main-visual.png",
+        "role": "通过局部峰、深谷、平台和崎岖区域说明“眼前上升”并不等于整体更好。",
+        "subject": "珊瑚近峰路线、远处高大靛蓝峰、二者间深谷、平坦台地和崎岖侧脊。",
+        "spatial_relation": "珊瑚路线停在可见但较低的近峰；真正更高的峰被深谷隔开；平台与崎岖区提供不同的无方向或不稳定信号。",
+        "safe_text_zones": ["top 24%", "bottom 18%"],
+        "overlay_plan": "标题与结论在上方；下方五种地形名称和局部最优公式由 HTML 精确排版，避免在峰顶嵌入文字。",
+        "generation_prompt": "Text-free editorial teaching illustration for a vertical 3:4 Chinese knowledge carousel. A single tactile fitness landscape: middle-left, a coral route climbs confidently to a clearly lower rounded summit and stops; between it and a much taller indigo summit on the right is a deep broad valley requiring temporary descent; within the same terrain, show a flat pale plateau, jagged rugged ridges, and a gently inviting misleading ramp leading only to the lower summit. The viewer must infer nearby improvement is not the highest possible destination. Bright quiet magazine art, paper grain, restrained risograph, clean 2D spatial composition, indigo #0A1F3D, cobalt #315D93, teal #278B8A, coral #D7654B, off-white paper, gentle shadow. Reserve top 24% and bottom 18% clear. No text, letters, numbers, formula, code, labels, logo, watermark, people, neon or stock collage.",
+        "avoid": ["text", "letters", "numbers", "formula", "generic chart", "watermark"]
+      },
+      "bridge_to_next": "为了不被一条高分路径锁死，需要保存多个不同方向。",
+      "source_ids": ["OE"]
+    },
+    {
+      "id": "05",
+      "html_id": "xhs-05",
+      "question": "为何保留不同答案？",
+      "conclusion": "种群与 archive 保留不同假设、谱系和失败证据，避免种群坍缩。",
+      "visual_structure": "causal-loop",
+      "memory_anchor": "Pₜ → 变体 → evaluator → archive → Pₜ₊₁。",
+      "boundary_statement": "多样性降低过早押注同一假设的风险，却不保证找到更优解；必须同时定义何为“相似”、何时保留和维护 archive 的成本。",
+      "ai_visual": {
+        "required": true,
+        "asset_file": "assets/05-main-visual.png",
+        "role": "把种群的价值表述为“保留不同可继续验证的选项”，并与坍缩形成一眼可见的对照。",
+        "subject": "不同形状的 archive 物件、多条青绿路线、密集相同蓝色候选和狭窄漏斗。",
+        "spatial_relation": "左侧 archive 中不同候选分别通向多个区域；右侧近似候选被挤进同一窄口并只剩单一方向，形成坍缩。",
+        "safe_text_zones": ["top 24%", "bottom 18%"],
+        "overlay_plan": "上方左右短标题说清“保留分歧/只复制冠军”；下方解释 archive 与坍缩，不把标签盖住分流或漏斗。",
+        "generation_prompt": "Text-free editorial teaching illustration for a vertical 3:4 Chinese knowledge carousel. One tactile paper landscape explains population value: on the left a small archive shelf holds several visibly different unlabeled candidate artifacts—different shapes, routes and materials—and teal paths leave them toward several distinct ridges; on the right many nearly identical cobalt candidate tiles crowd through one narrow funnel toward a single small coral pedestal, visibly losing their directions. Use one shared scene with a subtle central fold, not a card split. Make diversity preserves options while chasing one winner erases options. Bright quiet magazine art, tactile paper grain, restrained risograph, clean 2D spatial composition, indigo #0A1F3D, cobalt #315D93, teal #278B8A, coral #D7654B, off-white paper, gentle shadow. Reserve top 24% and bottom 18% clear. No text, letters, numbers, formula, code, UI, logo, watermark, people, neon or stock collage.",
+        "avoid": ["text", "letters", "numbers", "formula", "UI card layout", "watermark"]
+      },
+      "bridge_to_next": "多个方向仍需竞争有限评估预算，下一页讨论如何控制。",
+      "source_ids": ["OE"]
+    },
+    {
+      "id": "06",
+      "html_id": "xhs-06",
+      "question": "有限预算应该押在哪里？",
+      "conclusion": "探索购买信息，利用深挖已验证优势；比例要由信号而不是固定配比决定。",
+      "visual_structure": "decision",
+      "memory_anchor": "进步或多样性↓→探索；噪声↑→复测；稳定优势＋预算紧→利用。",
+      "boundary_statement": "探索/利用没有放之四海而皆准的固定比例；信号本身有噪声，异常高分或优势变动时应先复测再调整。",
+      "ai_visual": {
+        "required": true,
+        "asset_file": "assets/06-main-visual.png",
+        "role": "把有限预算的分流变成可感知的资源选择，而不是抽象的百分比。",
+        "subject": "有限尝试筹码托盘、通向未知小峰的青绿路线、通向已知大峰的靛蓝路线和既有证据堆。",
+        "spatial_relation": "同一份有限筹码在岔口分配：青绿路线走向多座未访问峰以获得新信息，靛蓝路线沿已有路径深挖稳定优势。",
+        "safe_text_zones": ["top 24%", "bottom 18%"],
+        "overlay_plan": "标题与取舍结论在上方；下方两条触发规则和记忆锚点用 HTML 标注，避免把文字盖在岔口与筹码上。",
+        "generation_prompt": "Text-free editorial teaching illustration for a vertical 3:4 Chinese knowledge carousel. A clear resource-allocation fork: at lower center a small finite tray of blank attempt tokens; one teal route leaves the known area across open terrain toward several distant unvisited small peaks; a second indigo route stays on a nearby ridge with a visible stack of prior evidence markers and climbs deeper toward a proven summit. Neither branch is framed as always correct. Make look-for-a-new-peak versus deepen-a-validated-region intuitive. Bright quiet magazine art, tactile paper grain, restrained risograph, clean 2D spatial composition, indigo #0A1F3D, cobalt #315D93, teal #278B8A, coral #D7654B, off-white paper, gentle shadow. Reserve top 24% and bottom 18% clear. No text, letters, numbers, formula, code, labels, logo, watermark, people, neon or stock collage.",
+        "avoid": ["text", "letters", "numbers", "formula", "arrows", "watermark"]
+      },
+      "bridge_to_next": "最后将这些抽象决策放入一个具体的程序评估闭环。",
+      "source_ids": ["OE", "AE"]
+    },
+    {
+      "id": "07",
+      "html_id": "xhs-07",
+      "question": "一个程序候选如何证明自己？",
+      "conclusion": "LLM 提案，evaluator 裁决，database 保存可审计的搜索记忆。",
+      "visual_structure": "evidence-loop",
+      "memory_anchor": "正确性先于性能；记录 diff、父代、配置、原始指标与失败 artifact。",
+      "boundary_statement": "这个案例中的“更快”只对已声明的保序去重语义、测试集、环境与重复 benchmark 成立；LLM 的解释和自评不能替代外部可执行证据。",
+      "ai_visual": {
+        "required": true,
+        "asset_file": "assets/07-main-visual-v2.png",
+        "role": "让读者一眼看出提案、外部裁决、测量、档案和再选择的角色边界。",
+        "subject": "蓝色提案机、完全无字的程序砖块、玻璃沙箱、珊瑚拒绝门、无数字测量仪、档案柜和回流父代。",
+        "spatial_relation": "候选从提案机进入由外部沙箱控制的约束门；合法候选才到测量与 archive；一块被选父代从 archive 返回提案端，拒绝候选在门外停止。",
+        "safe_text_zones": ["top 24%", "bottom 18%"],
+        "overlay_plan": "上方明确 LLM 与 evaluator 的边界；下方用四个可审计步骤和案例反例补足图像，文字不盖住沙箱、拒绝门或回流路径。",
+        "generation_prompt": "Text-free quiet editorial teaching illustration for a vertical 3:4 Chinese knowledge carousel. Design the entire engineering evidence loop as one compact low horizontal factory scene composed to survive a 16:10 landscape crop: all functional objects sit in one band between 40% and 64% of the portrait height. From left to right, a small cobalt proposal device outputs blank indigo program tiles; a central compact external sandbox/testing station has a clear coral hard-constraint gate where one coral tile is stopped; valid teal and indigo tiles continue through a compact unnumbered measurement device; a right-side archive shelf stores a few different blank tiles; a thin physical return cable brings one chosen teal parent tile back to proposal. Make generator proposes, external evaluator decides, archive remembers and selects visible. Bright warm-cool off-white paper, tactile paper grain, restrained risograph texture, clean 2D spatial composition, indigo #0A1F3D, cobalt #315D93, teal #278B8A, coral #D7654B, crisp silhouette, gentle shadow, subtle physical depth. Keep top 24% and bottom 18% blank. No text, words, letters, numbers, code, formula, symbols, writing-like line patterns, UI, charts, screens, watermark, logo, arrows, people, stock collage, neon or generic business infographic.",
+        "avoid": ["text", "letters", "numbers", "formula", "code", "writing-like lines", "watermark"]
+      },
+      "bridge_to_next": "A0 完成：可继续学习父代选择、变异强度、噪声和多目标优化。",
+      "source_ids": ["OE", "AE", "DM"]
+    }
+  ]
+}
