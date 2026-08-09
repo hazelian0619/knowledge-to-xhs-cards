@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "status": "published-example",
+  "assets": [
+    {
+      "page_id": "01",
+      "file": "assets/01-main-visual.png",
+      "role": "在有限预算内把多峰、局部陷阱与多条可尝试路线放进同一空间。",
+      "model_or_provenance": "OpenAI Image V2, selected 2026-08-09",
+      "prompt": "Text-free editorial teaching illustration for a vertical 3:4 Chinese knowledge carousel. Oblique bird's-eye multi-peak paper-cut mountain landscape: a small cluster of neutral candidate markers begins at the lower center; restrained teal routes fan toward separated ridges; one coral route climbs a tempting visibly lower near summit and stops; a distant taller indigo summit remains beyond a saddle; a few blank physical attempt tokens sit near the start. Make finite attempts, local trap and multiple directions clear. Bright quiet magazine art, tactile paper grain, restrained risograph texture, clean 2D spatial composition, indigo #0A1F3D and cobalt #315D93, teal #278B8A, coral #D7654B, off-white paper, gentle shadow, no glossy 3D. Reserve top 24% and bottom 18% for browser typography. No text, letters, numbers, formula, code, UI, watermark, logo, people, neon or stock collage.",
+      "crop": "object-position:center 59%; landscape 16:10 frame",
+      "sha256": "f220c8d9e11980a4ba4cb3c2b0ebe9dfbd9936340844554867997838ec0b87c5"
+    },
+    {
+      "page_id": "02",
+      "file": "assets/02-main-visual.png",
+      "role": "把候选、搜索空间、硬约束、目标函数和搜索算子的先后关系变成可见工作台。",
+      "model_or_provenance": "OpenAI Image V2, selected 2026-08-09",
+      "prompt": "Text-free editorial teaching illustration for a vertical 3:4 Chinese knowledge carousel. A tactile editorial optimization workbench: at center an unlabeled indigo candidate-program tile; a clear coral gate or sieve filters it first; a calm blue unnumbered measuring instrument scores only a passed tile; a large pale teal field around the scene holds many possible blank tiles; a cobalt editing tool at one edge reshapes a tile into the next candidate. Make candidate → hard constraint → objective measurement → next variation physically obvious, without generic diagram arrows. Bright quiet magazine art, paper grain, restrained risograph, clean 2D spatial composition, indigo #0A1F3D, cobalt #315D93, teal #278B8A, coral #D7654B, off-white paper, gentle shadow. Reserve top 24% and bottom 18% clear. No text, letters, numbers, formulas, code, UI, watermark, logo, people, neon or stock collage.",
+      "crop": "object-position:center 61%; 230px editorial frame",
+      "sha256": "4c31698f7eed0943afea94c110ab7e4f5f5b401f44d46c319dbff1d13ea8320f"
+    },
+    {
+      "page_id": "03",
+      "file": "assets/03-main-visual.png",
+      "role": "让读者在同一座山里看出三种策略怎样花预算，而非背三条定义。",
+      "model_or_provenance": "OpenAI Image V2, selected 2026-08-09",
+      "prompt": "Text-free editorial teaching illustration for a vertical 3:4 Chinese knowledge carousel. One continuous oblique multi-peak paper terrain compares three search strategies in exactly the same landscape: far left, small neutral markers scattered far apart with no coherent route; middle, a single coral route from the shared foothill climbs only to a nearby lower peak; right, three or four teal routes start from separate nearby positions and explore different ridges at once, including a taller distant indigo summit. Preserve one common starting region. Make coverage, history use and single-route risk visible through positions, never separate panels. Bright quiet magazine art, tactile paper grain, restrained risograph texture, clean 2D spatial composition, indigo #0A1F3D, cobalt #315D93, teal #278B8A, coral #D7654B, off-white paper, gentle shadow. Reserve top 24% and bottom 18% clear. No text, letters, numbers, formulas, code, labels, logo, watermark, people, neon or stock collage.",
+      "crop": "object-position:center 56%; 330px comparison frame",
+      "sha256": "bbe56eb37c218651a6967dc791b00a106f38d2f987a951bd2251f4e23c66f9f9"
+    },
+    {
+      "page_id": "04",
+      "file": "assets/04-main-visual.png",
+      "role": "通过局部峰、深谷、平台和崎岖区域说明“眼前上升”并不等于整体更好。",
+      "model_or_provenance": "OpenAI Image V2, selected 2026-08-09",
+      "prompt": "Text-free editorial teaching illustration for a vertical 3:4 Chinese knowledge carousel. A single tactile fitness landscape: middle-left, a coral route climbs confidently to a clearly lower rounded summit and stops; between it and a much taller indigo summit on the right is a deep broad valley requiring temporary descent; within the same terrain, show a flat pale plateau, jagged rugged ridges, and a gently inviting misleading ramp leading only to the lower summit. The viewer must infer nearby improvement is not the highest possible destination. Bright quiet magazine art, paper grain, restrained risograph, clean 2D spatial composition, indigo #0A1F3D, cobalt #315D93, teal #278B8A, coral #D7654B, off-white paper, gentle shadow. Reserve top 24% and bottom 18% clear. No text, letters, numbers, formula, code, labels, logo, watermark, people, neon or stock collage.",
+      "crop": "object-position:center 58%; 365px terrain frame",
+      "sha256": "20b24a36e033858c9fccb3b5ee585fa42d2f5594464cd77289b3a9d5d7cf3e4e"
+    },
+    {
+      "page_id": "05",
+      "file": "assets/05-main-visual.png",
+      "role": "把种群的价值表述为“保留不同可继续验证的选项”，并与坍缩形成一眼可见的对照。",
+      "model_or_provenance": "OpenAI Image V2, selected 2026-08-09",
+      "prompt": "Text-free editorial teaching illustration for a vertical 3:4 Chinese knowledge carousel. One tactile paper landscape explains population value: on the left a small archive shelf holds several visibly different unlabeled candidate artifacts—different shapes, routes and materials—and teal paths leave them toward several distinct ridges; on the right many nearly identical cobalt candidate tiles crowd through one narrow funnel toward a single small coral pedestal, visibly losing their directions. Use one shared scene with a subtle central fold, not a card split. Make diversity preserves options while chasing one winner erases options. Bright quiet magazine art, tactile paper grain, restrained risograph, clean 2D spatial composition, indigo #0A1F3D, cobalt #315D93, teal #278B8A, coral #D7654B, off-white paper, gentle shadow. Reserve top 24% and bottom 18% clear. No text, letters, numbers, formula, code, UI, logo, watermark, people, neon or stock collage.",
+      "crop": "object-position:center 56%; 280px causal-loop frame",
+      "sha256": "237c49698bcdf8badeb6e5874315e81efb11fcf77af0a547798cf47e36c0722a"
+    },
+    {
+      "page_id": "06",
+      "file": "assets/06-main-visual.png",
+      "role": "把有限预算的分流变成可感知的资源选择，而不是抽象的百分比。",
+      "model_or_provenance": "OpenAI Image V2, selected 2026-08-09",
+      "prompt": "Text-free editorial teaching illustration for a vertical 3:4 Chinese knowledge carousel. A clear resource-allocation fork: at lower center a small finite tray of blank attempt tokens; one teal route leaves the known area across open terrain toward several distant unvisited small peaks; a second indigo route stays on a nearby ridge with a visible stack of prior evidence markers and climbs deeper toward a proven summit. Neither branch is framed as always correct. Make look-for-a-new-peak versus deepen-a-validated-region intuitive. Bright quiet magazine art, tactile paper grain, restrained risograph, clean 2D spatial composition, indigo #0A1F3D, cobalt #315D93, teal #278B8A, coral #D7654B, off-white paper, gentle shadow. Reserve top 24% and bottom 18% clear. No text, letters, numbers, formula, code, labels, logo, watermark, people, neon or stock collage.",
+      "crop": "object-position:center 58%; 500px decision frame",
+      "sha256": "1ac8ed371c63325f5c90648c8e67ad28e605a3fce677837347af14b93b2f6c84"
+    },
+    {
+      "page_id": "07",
+      "file": "assets/07-main-visual-v2.png",
+      "role": "让读者一眼看出提案、外部裁决、测量、档案和再选择的角色边界。",
+      "model_or_provenance": "OpenAI Image V2, selected 2026-08-09",
+      "prompt": "Text-free quiet editorial teaching illustration for a vertical 3:4 Chinese knowledge carousel. Design the entire engineering evidence loop as one compact low horizontal factory scene composed to survive a 16:10 landscape crop: all functional objects sit in one band between 40% and 64% of the portrait height. From left to right, a small cobalt proposal device outputs blank indigo program tiles; a central compact external sandbox/testing station has a clear coral hard-constraint gate where one coral tile is stopped; valid teal and indigo tiles continue through a compact unnumbered measurement device; a right-side archive shelf stores a few different blank tiles; a thin physical return cable brings one chosen teal parent tile back to proposal. Make generator proposes, external evaluator decides, archive remembers and selects visible. Bright warm-cool off-white paper, tactile paper grain, restrained risograph texture, clean 2D spatial composition, indigo #0A1F3D, cobalt #315D93, teal #278B8A, coral #D7654B, crisp silhouette, gentle shadow, subtle physical depth. Keep top 24% and bottom 18% blank. No text, words, letters, numbers, code, formula, symbols, writing-like line patterns, UI, charts, screens, watermark, logo, arrows, people, stock collage, neon or generic business infographic.",
+      "crop": "object-position:center 50%; landscape 16:10 frame",
+      "sha256": "d3d6fa4550fb56578f22501103e232538906830803f6c88077e425527dde4ad6"
+    }
+  ]
+}

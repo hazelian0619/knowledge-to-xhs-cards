@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="indigo-porcelain">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Knowledge-carousel editorial starter</title>
+  <style>
+    :root {
+      --paper:#f2f4f5; --paper-2:#e5ebef; --ink:#0a1f3d; --muted:#5f6d78;
+      --indigo:#315d93; --teal:#278b8a; --coral:#d7654b; --line:rgba(10,31,61,.20);
+      --serif:"Songti SC","STSong","Noto Serif SC",serif;
+      --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI","Noto Sans SC",sans-serif;
+      --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    }
+    *,*::before,*::after{box-sizing:border-box} html,body{margin:0;padding:0}
+    body{background:#17191e;color:var(--ink);font-family:var(--sans);padding:48px 24px}
+    .sheet{display:flex;flex-direction:column;align-items:center;gap:38px}
+    .poster{position:relative;isolation:isolate;overflow:hidden;width:1080px;height:1440px;background:var(--paper)}
+    .mag-bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+    .paper-wash{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,31,61,.015),rgba(10,31,61,.07))}
+    .grain{position:absolute;inset:0;z-index:1;opacity:.3;mix-blend-mode:multiply;background-image:radial-gradient(rgba(0,0,0,.055) 1px,transparent 1px);background-size:3px 3px}
+    .content{position:relative;z-index:2;height:100%;padding:96px 88px;display:flex;flex-direction:column}
+    .issue-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:30px;font:18px/1.2 var(--mono);letter-spacing:.11em;color:var(--muted)}
+    .kicker{margin:0 0 18px;font:21px/1.25 var(--mono);letter-spacing:.18em;color:rgba(10,31,61,.58)}
+    .h-display,.h-xl{margin:0;color:var(--ink);font-family:var(--serif);font-weight:500;letter-spacing:.035em}
+    .h-display{font-size:116px;line-height:1.05}.h-xl{font-size:82px;line-height:1.12}
+    .lead{margin:22px 0 0;max-width:810px;font-size:34px;line-height:1.58;color:var(--muted)}
+    .body-copy{font-size:28px;line-height:1.64}.label{font:19px/1.3 var(--mono);letter-spacing:.08em;color:var(--muted)}
+    .ai-visual{position:relative;overflow:hidden;border:1px solid rgba(10,31,61,.16);background:rgba(49,93,147,.08);box-shadow:0 18px 34px rgba(10,31,61,.09)}
+    .ai-visual img{display:block;width:100%;height:100%;object-fit:cover}
+    .visual-frame{margin-top:38px;min-height:510px;border-radius:3px}.visual-frame img{object-position:center}
+    .memory-anchor{margin-top:auto;border-top:2px solid var(--ink);padding-top:18px;font-size:27px;line-height:1.55}.memory-anchor .label{display:block;margin-bottom:7px}
+    .issue-strip{display:flex;justify-content:space-between;gap:12px;margin-top:26px;font:18px/1 var(--mono);color:var(--muted)}
+    .ledger{margin-top:30px;border-top:1px solid var(--line)}.ledger-row{display:grid;grid-template-columns:190px 1fr;gap:22px;border-bottom:1px solid var(--line);padding:17px 0;font-size:25px;line-height:1.5}
+    .ledger-key{font:18px/1.5 var(--mono);letter-spacing:.05em;color:var(--indigo)}
+    /* Replace every placeholder below. A publishable page requires one selected,
+       text-free AI image with data-ai-visual-page plus browser-set Chinese labels. */
+    .placeholder{display:flex;align-items:center;justify-content:center;min-height:510px;border:1px dashed rgba(10,31,61,.35);color:rgba(10,31,61,.45);font:22px/1.5 var(--mono);letter-spacing:.05em}
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <!-- Replace every poster's placeholder with an <img data-ai-visual-page="01" src="assets/01-main-visual.png">. -->
+    <section class="poster xhs" id="xhs-01"><canvas class="mag-bg"></canvas><div class="paper-wash"></div><div class="grain"></div><div class="content"><div class="issue-row"><span>TOPIC / 01</span><span>QUESTION</span></div><p class="kicker">MODULE · 01</p><h1 class="h-display">填写本页标题</h1><p class="lead">先写读者要解决的一个问题，再让主视觉承担直觉。</p><div class="visual-frame placeholder">SELECTED TEXT-FREE AI VISUAL</div><div class="memory-anchor" data-memory-anchor="true"><span class="label">记住</span>填写一个可复述的结论或决策规则。</div></div></section>
+    <section class="poster xhs" id="xhs-02"><canvas class="mag-bg"></canvas><div class="paper-wash"></div><div class="grain"></div><div class="content"><div class="issue-row"><span>TOPIC / 02</span><span>MECHANISM</span></div><p class="kicker">MODULE · 02</p><h2 class="h-xl">填写本页标题</h2><div class="visual-frame placeholder">SELECTED TEXT-FREE AI VISUAL</div><div class="ledger"><div class="ledger-row"><span class="ledger-key">LABEL</span><span>用两行以内的准确中文标注视觉关系。</span></div></div><div class="memory-anchor" data-memory-anchor="true"><span class="label">记住</span>填写一个可复述的结论或决策规则。</div></div></section>
+    <section class="poster xhs" id="xhs-03"><canvas class="mag-bg"></canvas><div class="paper-wash"></div><div class="grain"></div><div class="content"><div class="issue-row"><span>TOPIC / 03</span><span>COMPARISON</span></div><p class="kicker">MODULE · 03</p><h2 class="h-xl">填写本页标题</h2><div class="visual-frame placeholder">SELECTED TEXT-FREE AI VISUAL</div><p class="body-copy">用相同情境下的不同路径、层次或状态解释差异。</p><div class="memory-anchor" data-memory-anchor="true"><span class="label">记住</span>填写一个可复述的结论或决策规则。</div></div></section>
+    <section class="poster xhs" id="xhs-04"><canvas class="mag-bg"></canvas><div class="paper-wash"></div><div class="grain"></div><div class="content"><div class="issue-row"><span>TOPIC / 04</span><span>FAILURE MODE</span></div><p class="kicker">MODULE · 04</p><h2 class="h-xl">填写本页标题</h2><div class="visual-frame placeholder">SELECTED TEXT-FREE AI VISUAL</div><p class="body-copy">用一个反例、边界或失败机制避免读者形成错误捷径。</p><div class="memory-anchor" data-memory-anchor="true"><span class="label">记住</span>填写一个可复述的结论或决策规则。</div></div></section>
+    <section class="poster xhs" id="xhs-05"><canvas class="mag-bg"></canvas><div class="paper-wash"></div><div class="grain"></div><div class="content"><div class="issue-row"><span>TOPIC / 05</span><span>CONTROL</span></div><p class="kicker">MODULE · 05</p><h2 class="h-xl">填写本页标题</h2><div class="visual-frame placeholder">SELECTED TEXT-FREE AI VISUAL</div><div class="memory-anchor" data-memory-anchor="true"><span class="label">记住</span>填写一个可复述的结论或决策规则。</div></div></section>
+    <section class="poster xhs" id="xhs-06"><canvas class="mag-bg"></canvas><div class="paper-wash"></div><div class="grain"></div><div class="content"><div class="issue-row"><span>TOPIC / 06</span><span>DECISION</span></div><p class="kicker">MODULE · 06</p><h2 class="h-xl">填写本页标题</h2><div class="visual-frame placeholder">SELECTED TEXT-FREE AI VISUAL</div><p class="body-copy">把有限资源、判断信号与后续动作讲成一个明确选择。</p><div class="memory-anchor" data-memory-anchor="true"><span class="label">记住</span>填写一个可复述的结论或决策规则。</div></div></section>
+    <section class="poster xhs" id="xhs-07"><canvas class="mag-bg"></canvas><div class="paper-wash"></div><div class="grain"></div><div class="content"><div class="issue-row"><span>TOPIC / 07</span><span>ENGINEERING CASE</span></div><p class="kicker">MODULE · 07</p><h2 class="h-xl">填写本页标题</h2><div class="visual-frame placeholder">SELECTED TEXT-FREE AI VISUAL</div><div class="memory-anchor" data-memory-anchor="true"><span class="label">记住</span>以真实任务收束全组，写明证据边界与下一步。</div></div></section>
+  </main>
+  <script src="assets/paper-atmosphere.js"></script>
+  <script>
+    document.querySelectorAll('.mag-bg').forEach((canvas, index) => {
+      window.PaperAtmosphere && window.PaperAtmosphere.paint(canvas, { paper:[242,244,245], ink:[10,31,61], accent:index % 2 ? [49,93,147] : [39,139,138], strength:.22, seed:index + 1 });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "知识图组工坊"
+  short_description: "将技术知识沉淀为可验证、可发布的小红书教学图组与笔记文案"
+  default_prompt: "使用 $knowledge-to-xhs-cards，将这个主题制作成可发布的小红书教学图组。"

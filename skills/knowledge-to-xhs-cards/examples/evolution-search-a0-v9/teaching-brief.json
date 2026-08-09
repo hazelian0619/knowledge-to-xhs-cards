@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "status": "published-example",
+  "topic": "A0｜从优化问题理解进化搜索与 OpenEvolve",
+  "reader": "会读基础 Python，理解函数、单元测试和运行时间，但尚未系统学习优化算法的 LLM Agent 初学者。",
+  "core_question": "当一次程序评估昂贵时，怎样在有限预算中持续寻找更好的合法候选？",
+  "promise": "读者能将进化搜索解释为候选生成、外部评估、记录证据与再选择的闭环，并能说明 OpenEvolve 中 LLM、evaluator 和 program database 的角色边界。",
+  "scope_boundary": "本单元不展开交叉、锦标赛选择、Pareto、多目标优化、MAP-Elites、岛屿迁移或评分噪声的统计检验；只建立可迁移的优化与工程证据框架。",
+  "evidence_boundary": "本组所有“更好”均指在预先声明的正确性约束、测试集、运行环境、测量协议和有限评估预算下的比较结果；它不证明全局最优，也不保证迁移到未测任务或环境后仍然更好。",
+  "prerequisites": ["Python 函数", "单元测试", "运行时间", "集合与列表的基本行为"],
+  "core_concepts": [
+    {
+      "id": "optimization-contract",
+      "term": "优化问题",
+      "definition": "候选解、搜索空间、约束、目标函数和搜索算子共同规定可以尝试什么、什么算合法、怎样比较和下一步怎样产生。",
+      "depends_on": []
+    },
+    {
+      "id": "search-strategy",
+      "term": "搜索策略",
+      "definition": "随机、爬山和种群搜索以不同方式使用历史、覆盖空间和承担单一路线风险。",
+      "depends_on": ["optimization-contract"]
+    },
+    {
+      "id": "fitness-landscape",
+      "term": "适应度地形",
+      "definition": "用地形描述候选附近的评分结构，帮助诊断局部最优、平台、崎岖和欺骗性。",
+      "depends_on": ["search-strategy"]
+    },
+    {
+      "id": "population-diversity",
+      "term": "种群与多样性",
+      "definition": "同时保留多个候选与搜索方向，以减少所有预算过早押注同一假设的风险。",
+      "depends_on": ["fitness-landscape"]
+    },
+    {
+      "id": "explore-exploit",
+      "term": "探索与利用",
+      "definition": "探索购买未知区域的信息，利用深挖已验证方向；分配应由改进、多样性、预算和噪声调整。",
+      "depends_on": ["population-diversity"]
+    },
+    {
+      "id": "executable-evidence-loop",
+      "term": "可执行证据闭环",
+      "definition": "LLM 提出候选，外部 evaluator 运行测试和基准，database 保存谱系与证据，选择机制据此启动下一轮。",
+      "depends_on": ["optimization-contract", "explore-exploit"]
+    }
+  ],
+  "misconceptions": [
+    "性能更快不代表候选更好；违反语义、接口或测试的版本没有排名资格。",
+    "局部最优不是全局最优；它只针对当前搜索算子定义的邻域。",
+    "LLM 可以提出修改，但不能自行证明程序真的改进。",
+    "种群不是生物拟态装饰，而是保存多个可继续验证的假设。"
+  ],
+  "engineering_case": {
+    "task": "在不改变签名、返回类型和保序去重语义的前提下，优化 dedupe_keep_order(xs) 的大输入性能。",
+    "hard_constraints": ["导入成功", "功能/性质测试通过", "保留首次出现顺序", "不改变公开接口"],
+    "invalid_fast_candidate": "list(set(xs)) 可能更快，但会破坏保序语义，必须在性能比较前淘汰。",
+    "evidence": ["多组输入的正确性测试", "隔离和超时控制", "预热后多次 benchmark", "延迟与内存原始值"],
+    "archive_fields": ["diff", "parent", "prompt/config", "seed", "raw_metrics", "error_artifact", "lineage"]
+  },
+  "narrative_chain": [
+    "有限测试很贵",
+    "先定义合法与更好",
+    "选择如何花预算的搜索策略",
+    "识别局部峰和噪声的误导",
+    "用种群与 archive 保存不同假设",
+    "根据信号调整探索与利用",
+    "将闭环落到程序优化的可执行证据"
+  ],
+  "sources": [
+    {
+      "id": "OE",
+      "title": "OpenEvolve 官方仓库",
+      "url": "https://github.com/algorithmicsuperintelligence/openevolve",
+      "kind": "primary",
+      "use": "候选程序、外部 evaluator、program database 与演化循环的稳定抽象。"
+    },
+    {
+      "id": "AE",
+      "title": "AlphaEvolve 论文",
+      "url": "https://arxiv.org/abs/2506.13131",
+      "kind": "primary",
+      "use": "LLM 生成候选、自动评估和进化式程序搜索的研究背景。"
+    },
+    {
+      "id": "DM",
+      "title": "Google DeepMind：AlphaEvolve",
+      "url": "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/",
+      "kind": "primary",
+      "use": "面向读者的机制解释。"
+    }
+  ]
+}
